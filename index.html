@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apratim | Nirma University Talent Show</title>
+  <meta name="description" content="The Ultimate Talent Show — Only for First Year MBA Students. Presented by the Cultural Committee, Institute of Management, Nirma University." />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Stage Spotlights & Background -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="stage-spotlight left-light"></div>
+  <div class="stage-spotlight right-light"></div>
+  <div class="stage-floor"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand">APRATIM</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#timeline">Schedule</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#judges">Judges</a></li>
+      </ul>
+      <a href="#register" class="btn-nav">Register</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">PRESENTED BY THE CULTURAL COMMITTEE ✦ NIRMA UNIVERSITY</div>
+      <h1 class="hero-title glitch" data-text="APRATIM">APRATIM</h1>
+      <p class="tagline-italic">The Ultimate Talent Show — First Year MBA Students</p>
+      <p class="tagline-small">WHERE FIRST IMPRESSIONS BECOME LEGENDARY.</p>
+      
+      <!-- Countdown Timer Minimal -->
+      <div id="countdown" class="countdown-minimal">
+        <div class="time-block"><span id="days">00</span><p>DAYS</p></div>
+        <span class="colon">:</span>
+        <div class="time-block"><span id="hours">00</span><p>HRS</p></div>
+        <span class="colon">:</span>
+        <div class="time-block"><span id="minutes">00</span><p>MIN</p></div>
+        <span class="colon">:</span>
+        <div class="time-block"><span id="seconds">00</span><p>SEC</p></div>
+      </div>
+      
+      <div class="scroll-prompt">SCROLL TO ENTER &darr;</div>
+    </div>
+  </section>
+
+  <!-- Marquee Top -->
+  <div class="marquee-container marquee-cyan">
+    <div class="marquee-content">
+      <!-- JS will duplicate the content for seamless scroll -->
+      <span class="marquee-text">SING • DANCE • ACT • MIMIC • STAND-UP • APRATIM 2026 • SHOW YOUR TALENT •</span>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="section-padding">
+    <div class="container two-col">
+      <div class="about-text fade-up scroll-anim">
+        <h2 class="section-title text-gradient">What is Apratim?</h2>
+        <p>A stage for the extraordinary. Apratim is the premier platform exclusively for first-year MBA students to showcase their hidden talents.</p>
+        <p>Whether you're a vocalist who hits every note, a dancer with unmatched energy, or a comedian who can bring the house down, this is your moment in the spotlight.</p>
+        <p>Make your first impression legendary.</p>
+      </div>
+      <div class="about-graphic fade-in scroll-anim">
+        <div class="abstract-shape">
+          <div class="spotlight-beam"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline" class="section-padding">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title text-gradient fade-up scroll-anim">Event Schedule</h2>
+      </div>
+      <!-- Timeline Container for JS to render into -->
+      <div class="timeline-wrapper" id="timeline-container">
+        <!-- JS renders items here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="section-padding">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title text-gradient fade-up scroll-anim">Talent Categories</h2>
+      </div>
+      <div class="categories-grid" id="categories-container">
+        <!-- JS renders items here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Bottom -->
+  <div class="marquee-container marquee-pink reverse">
+    <div class="marquee-content">
+      <span class="marquee-text">DON'T MISS OUT • REGISTER TODAY • MAKE IT LEGENDARY • SPOTLIGHT IS ON YOU •</span>
+    </div>
+  </div>
+
+  <!-- Judges Section -->
+  <section id="judges" class="section-padding">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title text-gradient fade-up scroll-anim">Meet The Judges</h2>
+      </div>
+      <div class="judges-row" id="judges-container">
+        <!-- JS renders items here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Section -->
+  <section id="register" class="section-padding">
+    <div class="container">
+      <div class="register-wrapper fade-up scroll-anim">
+        <div class="text-center">
+          <h2 class="section-title text-gradient">Take The Stage</h2>
+        </div>
+        <p class="text-center mb-4 text-muted">Registrations close exactly 24 hours before the event.</p>
+        
+        <form id="registration-form" class="registration-form">
+          <div class="form-group two-col">
+            <div class="input-wrap">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+            </div>
+            <div class="input-wrap">
+              <label for="rollNum">Roll Number / Batch</label>
+              <input type="text" id="rollNum" name="rollNum" required placeholder="23MB101">
+            </div>
+          </div>
+
+          <div class="form-group two-col">
+            <div class="input-wrap">
+              <label for="section">Section</label>
+              <select id="section" name="section" required>
+                <option value="" disabled selected>Select your section</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+                <option value="E">Section E</option>
+                <option value="F">Section F</option>
+              </select>
+            </div>
+            <div class="input-wrap">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required placeholder="+91 99999 99999">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrap">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required placeholder="john@nirmauni.ac.in">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrap">
+              <label for="talentCategory">Talent Category</label>
+              <select id="talentCategory" name="talentCategory" required>
+                <!-- Populated by JS -->
+                <option value="" disabled selected>Select a category</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrap">
+              <label for="performanceTitle">Performance Title / Short Description</label>
+              <textarea id="performanceTitle" name="performanceTitle" required placeholder="E.g., Bollywood Medley Mashup (3 mins)"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group radio-group">
+            <label>Performance Type</label>
+            <div class="radio-options">
+              <label class="radio-label">
+                <input type="radio" name="perfType" value="Solo" checked>
+                <span class="custom-radio"></span> Solo
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="perfType" value="Team">
+                <span class="custom-radio"></span> Team
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="teamMembersGroup">
+            <div class="input-wrap">
+              <label for="teamMembers">Team Members (Names & Roll Nos)</label>
+              <textarea id="teamMembers" name="teamMembers" placeholder="List your co-performers..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn-primary w-100">Submit Registration <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          
+          <div id="form-success" class="hidden form-success-msg">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>Registration Successful!</h3>
+            <p>Get ready to own the stage.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h2>APRATIM</h2>
+        <p class="text-muted mt-2">Where First Impressions Become Legendary.</p>
+      </div>
+      <div class="footer-info text-muted">
+        <p><i class="fa-solid fa-calendar-days" style="color:var(--accent-secondary)"></i> TBA</p>
+        <p><i class="fa-solid fa-location-dot" style="color:var(--accent-primary)"></i> Nirma University Auditorium</p>
+      </div>
+      <div class="footer-social">
+        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
