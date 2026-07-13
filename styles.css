@@ -896,23 +896,84 @@ input:focus, select:focus, textarea:focus {
   .nav-links {
     display: none;
   }
+  .hero-title {
+    font-size: clamp(3rem, 15vw, 6rem);
+    letter-spacing: 3px;
+  }
+  .hero-badge {
+    font-size: 0.65rem;
+    padding: 0.4rem 1rem;
+  }
   .countdown-minimal {
     flex-wrap: wrap;
     gap: 1rem;
   }
   .time-block {
-    min-width: calc(50% - 1rem);
+    min-width: calc(50% - 0.5rem);
+    padding: 1.2rem 1rem;
+  }
+  .time-block span {
+    font-size: 2.5rem;
   }
   .colon {
     display: none;
   }
+  .marquee-text {
+    font-size: 1.5rem;
+  }
+  .section-title {
+    font-size: 2.5rem;
+  }
   .section-padding {
-    padding: 5rem 1.5rem;
+    padding: 4rem 1.5rem;
   }
   .register-wrapper {
     padding: 2.5rem 1.5rem;
   }
+  .radio-options {
+    flex-direction: column;
+    gap: 1rem;
+  }
   .footer-content {
     flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .stage-floor {
+    width: 250vw;
+    height: 300px;
+    bottom: -150px;
+  }
+  .timeline-wrapper {
+    padding-left: 1rem;
+  }
+  .timeline-wrapper::before {
+    left: 1rem;
+  }
+  .timeline-item {
+    padding-left: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  .tagline-italic {
+    font-size: 1.1rem;
+  }
+  .time-block span {
+    font-size: 2rem;
+  }
+  .time-block p {
+    font-size: 0.7rem;
+  }
+  .btn-primary {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    width: 100%;
+  }
+  .judge-card {
+    width: 100%;
   }
 }
