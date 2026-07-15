@@ -28,9 +28,9 @@ const categoriesData = [
 
 // 4. Judges Data (Optional)
 const judgesData = [
-  { name: "Dr. Ananya Sharma", role: "Head of Cultural Comm", img: "fa-solid fa-user-tie" },
-  { name: "Mr. Rohan Mehta", role: "Alumni / Musician", img: "fa-solid fa-user-music" },
-  { name: "Ms. Priya Desai", role: "Choreographer", img: "fa-solid fa-user-astronaut" }
+  { name: "Person 1", role: "Head of Cultural Comm", img: "fa-solid fa-user-tie" },
+  { name: "Person 2", role: "Alumni / Musician", img: "fa-solid fa-user-music" },
+  { name: "Person 3", role: "Choreographer", img: "fa-solid fa-user-astronaut" }
 ];
 
 /**
@@ -47,6 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollAnimations();
   setupForm();
   setupNavbar();
+  initSpotlightCursor();
+  initFomoNotifications();
 });
 
 // --- Particle Background Canvas ---
@@ -325,4 +327,58 @@ function setupNavbar() {
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+}
+
+// --- Spotlight Cursor ---
+function initSpotlightCursor() {
+  const cursor = document.getElementById('spotlight-cursor');
+  if (!cursor) return;
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  // Shrink cursor on clickable elements
+  const clickables = document.querySelectorAll('a, button, input, select, textarea, .custom-radio, .judge-card, .category-card');
+  clickables.forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+  });
+}
+
+// --- Live FOMO Notifications ---
+function initFomoNotifications() {
+  const container = document.getElementById('fomo-container');
+  if (!container) return;
+
+  const names = ["Rahul", "Priya", "Ankit", "Sneha", "Vikram", "Rohan", "Aditi", "Karan", "Neha", "Arjun"];
+  const sections = ["Sec A", "Sec B", "Sec C", "Sec D", "Sec E", "Sec F"];
+  const talents = ["Solo Dance", "Beatboxing", "Stand-Up Comedy", "Vocal Performance", "Mimicry", "Magic Show", "Rap", "Poetry"];
+
+  function showNotification() {
+    const name = names[Math.floor(Math.random() * names.length)];
+    const sec = sections[Math.floor(Math.random() * sections.length)];
+    const talent = talents[Math.floor(Math.random() * talents.length)];
+
+    const toast = document.createElement('div');
+    toast.className = 'fomo-toast';
+    toast.innerHTML = `<i class="fa-solid fa-fire"></i> <span><strong>${name} (${sec})</strong> just registered for ${talent}!</span>`;
+    
+    container.appendChild(toast);
+
+    // Remove toast after animation ends (5s total)
+    setTimeout(() => {
+      if (container.contains(toast)) {
+        toast.remove();
+      }
+    }, 5500);
+  }
+
+  // Initial delay, then randomly every 8-15 seconds
+  setTimeout(function loop() {
+    showNotification();
+    const nextWait = Math.random() * 7000 + 8000;
+    setTimeout(loop, nextWait);
+  }, 3000);
 }

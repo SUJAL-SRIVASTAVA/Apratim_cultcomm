@@ -11,9 +11,11 @@
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
+  <!-- Custom Spotlight Cursor -->
+  <div id="spotlight-cursor"></div>
 
   <!-- Stage Background -->
   <canvas id="bg-canvas"></canvas>
@@ -75,10 +77,8 @@
         <p>Whether you're a vocalist who hits every note, a dancer with unmatched energy, or a comedian who can bring the house down, this is your moment in the spotlight.</p>
         <p>Make your first impression legendary.</p>
       </div>
-      <div class="about-graphic fade-in scroll-anim">
-        <div class="abstract-shape">
-          <div class="spotlight-beam"></div>
-        </div>
+      <div class="about-graphic fade-in scroll-anim" style="display: flex; justify-content: center; align-items: center; overflow: hidden; border-radius: 10px;">
+        <img src="nano_banana.png" alt="Nano Banana Talent Show" style="max-width: 100%; max-height: 400px; border-radius: 8px; box-shadow: 0 0 20px rgba(0,255,255,0.5);">
       </div>
     </div>
   </section>
@@ -245,9 +245,12 @@
     </div>
   </footer>
 
+  <!-- FOMO Notifications Container -->
+  <div id="fomo-container"></div>
+
   <!-- Back to top button -->
   <button id="back-to-top" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
